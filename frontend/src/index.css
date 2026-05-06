@@ -1,0 +1,212 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --font-heading: "IBM Plex Sans", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+    /* Klein Blue academic palette */
+    --klein: 223 100% 33%; /* #002FA7 */
+    --klein-soft: 221 83% 53%; /* #2563EB */
+    --signal: 0 72% 51%; /* red */
+    --grid-line: 220 13% 91%;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: #0a0a0a;
+    background: #f8f9fa;
+}
+
+code,
+.font-mono {
+    font-family: var(--font-mono);
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+    font-family: var(--font-heading);
+    letter-spacing: -0.01em;
+}
+
+.overline {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #6b7280;
+}
+
+@layer base {
+    :root {
+        --background: 0 0% 100%;
+        --foreground: 0 0% 4%;
+        --card: 0 0% 100%;
+        --card-foreground: 0 0% 4%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 0 0% 4%;
+        --primary: 223 100% 33%; /* Klein blue */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 220 14% 96%;
+        --secondary-foreground: 0 0% 9%;
+        --muted: 220 14% 96%;
+        --muted-foreground: 220 9% 40%;
+        --accent: 221 83% 93%;
+        --accent-foreground: 223 100% 25%;
+        --destructive: 0 72% 51%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 220 13% 91%;
+        --input: 220 13% 91%;
+        --ring: 223 100% 33%;
+        --chart-1: 223 100% 33%;
+        --chart-2: 142 71% 45%;
+        --chart-3: 38 92% 50%;
+        --chart-4: 0 72% 51%;
+        --chart-5: 221 83% 53%;
+        --radius: 2px;
+    }
+    .dark {
+        --background: 0 0% 7%;
+        --foreground: 0 0% 96%;
+        --card: 0 0% 9%;
+        --card-foreground: 0 0% 96%;
+        --popover: 0 0% 9%;
+        --popover-foreground: 0 0% 96%;
+        --primary: 221 83% 60%;
+        --primary-foreground: 0 0% 9%;
+        --secondary: 0 0% 14%;
+        --secondary-foreground: 0 0% 96%;
+        --muted: 0 0% 14%;
+        --muted-foreground: 0 0% 64%;
+        --accent: 0 0% 14%;
+        --accent-foreground: 0 0% 96%;
+        --destructive: 0 72% 51%;
+        --destructive-foreground: 0 0% 96%;
+        --border: 0 0% 16%;
+        --input: 0 0% 16%;
+        --ring: 221 83% 60%;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+/* ---------- Technical grid canvas ---------- */
+.grid-canvas {
+    background-color: #fafbfc;
+    background-image:
+        linear-gradient(to right, hsl(var(--grid-line)) 1px, transparent 1px),
+        linear-gradient(to bottom, hsl(var(--grid-line)) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+/* ---------- D3 graph styles ---------- */
+.net-link {
+    stroke: #94a3b8;
+    stroke-width: 1.5;
+    transition: stroke 150ms ease-out, stroke-width 150ms ease-out;
+}
+.net-link.active-path {
+    stroke: hsl(var(--primary));
+    stroke-width: 3;
+}
+.net-link-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    fill: #4b5563;
+    pointer-events: none;
+}
+.net-node circle {
+    fill: #ffffff;
+    stroke: #1f2937;
+    stroke-width: 1.5;
+    transition: all 150ms ease-out;
+}
+.net-node.is-source circle {
+    fill: hsl(var(--primary));
+    stroke: hsl(var(--primary));
+}
+.net-node.is-target circle {
+    fill: #10b981;
+    stroke: #065f46;
+}
+.net-node.on-path circle {
+    stroke: hsl(var(--primary));
+    stroke-width: 2.5;
+}
+.net-node.selected circle {
+    stroke: #f59e0b;
+    stroke-width: 3;
+}
+.net-node text {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    fill: #0a0a0a;
+    pointer-events: none;
+    user-select: none;
+}
+.net-node.is-source text,
+.net-node.is-target text {
+    fill: #ffffff;
+}
+
+.packet {
+    fill: #1e3a8a;
+    stroke: #0f172a;
+    stroke-width: 1.5;
+    filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.35));
+}
+.packet.lost {
+    fill: #b91c1c;
+    stroke: #450a0a;
+}
+.packet.retransmit {
+    fill: #ca8a04;
+    stroke: #422006;
+}
+
+/* ---------- misc ---------- */
+.tab-row [data-state="active"] {
+    box-shadow: inset 0 -2px 0 0 hsl(var(--primary));
+}
+
+.stat-value {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+}
+
+@layer base {
+    [data-debug-wrapper="true"] {
+        display: contents !important;
+    }
+    [data-debug-wrapper="true"] > * {
+        margin-left: inherit;
+        margin-right: inherit;
+        margin-top: inherit;
+        margin-bottom: inherit;
+        padding-left: inherit;
+        padding-right: inherit;
+        padding-top: inherit;
+        padding-bottom: inherit;
+        gap: inherit;
+    }
+}
